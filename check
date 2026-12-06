@@ -1,0 +1,27 @@
+#!/usr/bin/env bash
+set -euo pipefail
+cd "$(dirname "$0")"
+export PYTHONDONTWRITEBYTECODE=1
+python3 -B -m unittest discover -s tests -t .
+python3 -B - <<'PY'
+import json
+import subprocess
+import sys
+
+def run(*args):
+    return subprocess.run([sys.executable, '-B', '-m', 'gpmf_klv_check', *args], capture_output=True, text=True)
+r = run('samples/valid.json')
+assert r.returncode == 0 and r.stdout == ''
+for name, code, severity, count in [('warn', 0, 'warning', 3), ('fail', 1, 'error', 8)]:
+    r = run('samples/' + name + '.json')
+    assert r.returncode == code and len(r.stdout.splitlines()) == count and all(' ' + severity + ':' in x for x in r.stdout.splitlines())
+r = run('--json', 'samples/fail.json')
+assert r.returncode == 1 and json.loads(r.stdout)['summary']['errors'] == 8
+for name in ('bad_json', 'non_hex', 'odd_hex', 'short_payload'):
+    r = run('tests/fixtures/' + name + '.json')
+    assert r.returncode == 2 and not r.stdout
+PY
+if find . -type d -name __pycache__ -print -quit | grep -q .; then
+    printf '%s\n' 'Unexpected __pycache__ directory' >&2
+    exit 1
+fi

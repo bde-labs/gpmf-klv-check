@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "gpmf-klv-check"
+version = "0.1.0"
+description = "Offline validator for synthetic GoPro GPMF KLV telemetry payloads, complex TYPE layouts, SCAL scaling, and TSMP sample rates."
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+keywords = ["gpmf", "klv", "telemetry", "gopro", "binary-format", "validation", "cli", "offline"]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Environment :: Console",
+  "Intended Audience :: Developers",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Topic :: Software Development :: Quality Assurance",
+]
+dependencies = []
+
+[project.scripts]
+gpmf-klv-check = "gpmf_klv_check.__main__:main_cli"
+
+[project.urls]
+Homepage = "https://github.com/bde-labs/gpmf-klv-check"
+Repository = "https://github.com/bde-labs/gpmf-klv-check"
+Issues = "https://github.com/bde-labs/gpmf-klv-check/issues"
+
+[tool.setuptools.packages.find]
+include = ["gpmf_klv_check*"]
